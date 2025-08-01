@@ -1,7 +1,10 @@
 {
-  "name": "rr-proto",
-  "version": "0.1.0",
+  "name": "righteous-repetitions",
+  "version": "1.0.0",
   "private": true,
+  "description": "Righteous Repetitions - Where Kingdom Fits Meet Holy Drip. A Christian fitness ministry combining faith, fitness, and community outreach.",
+  "author": "Righteous Repetitions Ministry",
+  "keywords": ["christian", "fitness", "ministry", "faith", "community", "apparel", "street-ministry"],
   "scripts": {
     "dev": "next dev",
     "build": "next build",

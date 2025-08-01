@@ -21,14 +21,18 @@ export function HeaderV2() {
   return (
     <>
       {/* Announcement Bar */}
-      <div className="bg-gradient-to-r from-slate-800 to-slate-600 text-white text-center py-2.5 px-4 text-sm font-semibold">
-        SUMMER COLLECTION IS HERE • UP TO 40% OFF
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white text-center py-3 px-4 text-sm font-medium tracking-wide">
+        <span className="inline-flex items-center gap-2">
+          <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+          SUMMER COLLECTION IS HERE • UP TO 40% OFF
+          <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+        </span>
       </div>
 
       {/* Main Header */}
-      <header className="bg-slate-900/80 backdrop-blur-lg border-b border-slate-700/50 sticky top-0 z-50">
+      <header className="bg-black/90 backdrop-blur-xl border-b border-slate-800/30 sticky top-0 z-50 transition-all duration-300 hover:bg-black/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-24">
+          <div className="flex items-center justify-between h-20">
             {/* Mobile menu button */}
             <Sheet>
               <SheetTrigger asChild>
@@ -53,30 +57,32 @@ export function HeaderV2() {
 
             {/* Logo */}
             <div className="flex-1 flex justify-center md:justify-start">
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-extrabold text-white tracking-tighter leading-tight">
+              <div className="text-center group cursor-pointer">
+                <div className="text-3xl md:text-4xl font-black text-white tracking-tight leading-none transition-all duration-300 group-hover:tracking-wide">
                   RIGHTEOUS
                 </div>
-                <div className="text-md md:text-lg font-medium text-slate-400 tracking-widest">REPETITIONS</div>
+                <div className="text-xs md:text-sm font-light text-slate-400 tracking-[0.3em] transition-all duration-300 group-hover:text-slate-300">
+                  REPETITIONS
+                </div>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex space-x-10">
+            <nav className="hidden lg:flex space-x-8">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-slate-300 hover:text-white font-semibold text-sm tracking-wider transition-colors relative group"
+                  className="text-slate-300 hover:text-white font-medium text-sm tracking-wide transition-all duration-300 relative group py-2"
                 >
                   {item.name}
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-1 bg-white rounded-full group-hover:w-full transition-all duration-300"></span>
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 rounded-full group-hover:w-full transition-all duration-300"></span>
                 </a>
               ))}
             </nav>
 
             {/* Right side icons */}
-            <div className="flex items-center space-x-5">
+            <div className="flex items-center space-x-3">
               {/* Search */}
               <div className="relative">
                 {isSearchOpen ? (
@@ -84,13 +90,13 @@ export function HeaderV2() {
                     <Input
                       type="search"
                       placeholder="Find your gear..."
-                      className="w-72 pr-12 bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 rounded-full"
+                      className="w-72 pr-12 bg-slate-900/50 border-slate-700/50 text-white placeholder:text-slate-400 rounded-full backdrop-blur-sm focus:border-red-500/50 transition-all duration-300"
                       autoFocus
                     />
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="absolute right-1 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white transition-all duration-300"
                       onClick={() => setIsSearchOpen(false)}
                     >
                       <X className="h-5 w-5" />
@@ -101,24 +107,24 @@ export function HeaderV2() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setIsSearchOpen(true)}
-                    className="text-slate-300 hover:text-white"
+                    className="text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-full transition-all duration-300"
                   >
-                    <Search className="h-6 w-6" />
+                    <Search className="h-5 w-5" />
                   </Button>
                 )}
               </div>
 
               {/* Cart */}
-              <Button variant="ghost" size="icon" className="relative text-slate-300 hover:text-white">
-                <ShoppingCart className="h-6 w-6" />
-                <span className="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+              <Button variant="ghost" size="icon" className="relative text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-full transition-all duration-300 group">
+                <ShoppingCart className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
+                <span className="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold text-[10px] animate-pulse">
                   2
                 </span>
               </Button>
 
               {/* User */}
-              <Button variant="ghost" size="icon" className="text-slate-300 hover:text-white">
-                <User className="h-6 w-6" />
+              <Button variant="ghost" size="icon" className="text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-full transition-all duration-300">
+                <User className="h-5 w-5" />
               </Button>
             </div>
           </div>
